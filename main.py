@@ -204,15 +204,19 @@ def draw():
     rrect(612, 404, 714, 440, 14, (250, 160, 180))  # frosting
     for bx in (642, 688):
         circle(bx, 402, 13, (206, 40, 70))          # cherries
-    # ghost of the missing slice + exposed cut face + crumb evidence
-    for yy in range(404, 524, 4):
-        t = (yy - 404) / 120
-        blend_rect(714, yy, 714 + 92 * (1 - abs(t - 0.5) * 2) + 8, yy + 4,
-                   (250, 170, 190), 0.16)
-    poly([(714, 404), (766, 470), (714, 524)], (252, 226, 204))
-    poly([(714, 404), (766, 470), (714, 440)], (250, 160, 180))
+    # the missing slice: a conspicuous empty wedge, dashed pink outline
+    # around bare shelf-dark space on the plate where the slice used to be
+    wedge = [(714, 406), (790, 440), (790, 502), (714, 522)]
+    poly(wedge, (31, 74, 87))
+    ellipse(754, 514, 28, 7, (250, 160, 180))  # frosting smear on plate
     for dx, dy in ((724, 500), (748, 512), (700, 516), (770, 498)):
-        circle(dx, dy, 5, (226, 188, 140))
+        circle(dx, dy, 7, (226, 188, 140))
+    for (ax, ay), (bx, by) in zip(wedge, wedge[1:] + wedge[:1]):
+        steps = max(2, int(math.hypot(bx - ax, by - ay) // 9))
+        for i in range(steps + 1):
+            if i % 2 == 0:
+                circle(ax + (bx - ax) * i / steps,
+                       ay + (by - ay) * i / steps, 6, (252, 170, 195))
     eyes(660, 452, 15, 10, 5, 0)                    # cake looks away, guilty
     line(596, 524, 640, 452, 8, (200, 208, 214))    # leaning fork
     for fx in (-9, 0, 9):
@@ -226,6 +230,14 @@ def draw():
     pickle(515, 618, 52, 96, 0, "flat")
     ellipse(515, 548, 58, 20, (206, 48, 52))
     rect(457, 540, 573, 552, (206, 48, 52))
+    # pink frosting smeared on the dealer's chin: the slice thief, caught
+    ellipse(515, 630, 27, 14, (250, 160, 180))
+    ellipse(496, 621, 15, 10, (252, 175, 195))
+    ellipse(534, 623, 13, 9, (248, 148, 172))
+    circle(523, 647, 8, (250, 160, 180))   # drip
+    circle(504, 645, 6, (252, 175, 195))
+    for dx, dy in ((508, 628), (526, 634), (516, 620)):
+        circle(dx, dy, 3, (252, 226, 204))  # crumbs stuck in the frosting
 
     # poker table: a big plate with green felt
     ellipse(515, 786, 318, 128, (226, 232, 234))
